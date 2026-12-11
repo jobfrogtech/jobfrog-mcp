@@ -18,6 +18,8 @@ body:
         - Codex
         - Cursor
         - VS Code（GitHub Copilot）
+        - Antigravity
+        - Meta Muse
         - 其他 / Other
     validations:
       required: true
