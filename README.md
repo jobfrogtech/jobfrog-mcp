@@ -14,7 +14,7 @@ Search jobs at foreign tech companies hiring in Taiwan — right inside your AI 
 
 [JobFrog 職缺青蛙](https://www.job-frog.com/?utm_source=github&utm_medium=mcp_readme) 每天整理在台灣徵才的外商科技公司職缺，並為每筆職缺寫中文摘要、標註年資與職類。
 
-這個 MCP server 讓你在 Claude、ChatGPT、Meta Muse、Codex 等 AI 助理裡直接查這些職缺。你可以用自然語言提問，讓 AI 幫你比較職缺、整理公司資訊，或對照你自己的經歷判斷適不適合——履歷留在你自己的 AI 那邊，不需要上傳給 JobFrog。
+這個 MCP server 讓你在 Claude、ChatGPT、Meta Muse、Antigravity、Codex 等 AI 助理裡直接查這些職缺。你可以用自然語言提問，讓 AI 幫你比較職缺、整理公司資訊，或對照你自己的經歷判斷適不適合——履歷留在你自己的 AI 那邊，不需要上傳給 JobFrog。
 
 - **服務網址**：`https://mcp.job-frog.com/mcp`
 - **連線方式**：遠端 MCP（Streamable HTTP），OAuth 登入
@@ -40,94 +40,74 @@ Search jobs at foreign tech companies hiring in Taiwan — right inside your AI 
 
 每個工具都可以指定回應語言（繁體中文或英文）。
 
-## Skill：讓 AI 更會用 JobFrog 找職缺
-
-[`skills/jobfrog-job-search`](skills/jobfrog-job-search/SKILL.md) 是一份給 AI 助理看的使用說明（Agent Skills 格式的 `SKILL.md`）：怎麼把你的需求轉成搜尋條件、怎麼列出結果、怎麼對照你的經歷判斷適不適合，以及不要把履歷送進查詢。搭配上面的 MCP server 使用。
-
-**Claude Code**（在對話中輸入）：
-
-```text
-/plugin install jobfrog-job-search --marketplace jobfrogtech/jobfrog-mcp
-```
-
-較舊的 Claude Code 版本：先 `/plugin marketplace add jobfrogtech/jobfrog-mcp`，再 `/plugin install jobfrog-job-search@jobfrog`。
-
-**Codex、Cursor 等支援 Agent Skills 的工具**：
-
-```bash
-npx skills add jobfrogtech/jobfrog-mcp
-```
-
-**Meta Muse 與其他 AI 助理**：請它讀這份說明（[原始檔](https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md)），寫法見下方「Meta Muse」段落；也可以把 `SKILL.md` 的內容直接貼進對話或專案指示。
-
 ## 安裝
 
-第一次使用時，AI 助理會開啟瀏覽器請你登入 JobFrog 並同意授權。
+### 最快：複製這段貼給你的 AI
 
-### Meta Muse
-
-把下面這段整段貼給 Muse：
+Claude Code、Codex、Cursor、Antigravity、VS Code（GitHub Copilot）、Meta Muse 等會自己動手的 AI 助理，貼上後會自己完成設定。第一次使用時，依畫面指示在瀏覽器登入 JobFrog。
 
 ```text
-請幫我新增 JobFrog 連接器，服務網址是 https://mcp.job-frog.com/mcp（遠端 MCP，用 OAuth 登入 JobFrog）。
-再讀這份 JobFrog 使用說明，之後幫我找職缺時照著做：https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md
+幫我把 JobFrog（台灣外商職缺搜尋）加進你自己：
+1. 新增遠端 MCP server：名稱 jobfrog，網址 https://mcp.job-frog.com/mcp，Streamable HTTP，用 OAuth 登入（第一次使用時會開瀏覽器，讓我登入 JobFrog）。
+2. 安裝 JobFrog skill：支援 Agent Skills 的話，執行 npx -y skills add jobfrogtech/jobfrog-mcp --yes --global；不支援的話，讀這份說明，之後幫我找職缺時照著做：https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md
+3. 如果你沒辦法自己新增 MCP server，請一步一步告訴我在你的設定畫面怎麼加。
 完成後，幫我找台北 3～5 年經驗的後端工程師外商職缺。
 ```
 
-Muse 會請你登入 JobFrog 並同意授權。
+### Claude 網頁版／桌面版、ChatGPT：要自己到設定新增
 
-### Claude Code
+**Claude**：到「Customize → Connectors → + Add → Add custom connector」，名稱填 `JobFrog`，網址填 `https://mcp.job-frog.com/mcp`。Free 方案最多可加 1 個 custom connector；Team／Enterprise 需由管理員在組織設定中新增。
+
+**ChatGPT**：到 Plugins 頁面按「+ → Add custom MCP server」，網址填 `https://mcp.job-frog.com/mcp`，驗證方式選 OAuth。目前 Business／Enterprise／Edu 方案可用，Pro 方案可連線唯讀工具（JobFrog 的工具全部唯讀）；其他方案以 OpenAI 當下的說明為準。
+
+### 手動設定
+
+<details>
+<summary>Claude Code、Codex、Cursor、VS Code、Antigravity</summary>
+
+**Claude Code**
 
 ```bash
 claude mcp add --transport http jobfrog https://mcp.job-frog.com/mcp
 ```
 
-### Claude（網頁版／桌面版）
-
-到「Customize → Connectors → + Add → Add custom connector」，名稱填 `JobFrog`，網址填 `https://mcp.job-frog.com/mcp`。Free 方案最多可加 1 個 custom connector；Team／Enterprise 需由管理員在組織設定中新增。
-
-### ChatGPT
-
-到 Plugins 頁面按「+ → Add custom MCP server」，網址填 `https://mcp.job-frog.com/mcp`，驗證方式選 OAuth。目前 Business／Enterprise／Edu 方案可用，Pro 方案可連線唯讀工具（JobFrog 的工具全部唯讀）；其他方案以 OpenAI 當下的說明為準。
-
-### Codex
+**Codex**
 
 ```bash
 codex mcp add jobfrog --url https://mcp.job-frog.com/mcp
 ```
 
-### Cursor
+之後需要重新登入時，執行 `codex mcp login jobfrog`。
 
-在 `~/.cursor/mcp.json` 加入：
-
-```json
-{
-  "mcpServers": {
-    "jobfrog": {
-      "url": "https://mcp.job-frog.com/mcp"
-    }
-  }
-}
-```
-
-### VS Code（GitHub Copilot）
-
-在專案的 `.mcp.json` 或 `~/.copilot/mcp-config.json` 加入：
+**Cursor**（`~/.cursor/mcp.json`）
 
 ```json
-{
-  "mcpServers": {
-    "jobfrog": {
-      "type": "http",
-      "url": "https://mcp.job-frog.com/mcp"
-    }
-  }
-}
+{ "mcpServers": { "jobfrog": { "url": "https://mcp.job-frog.com/mcp" } } }
 ```
 
-### 其他工具
+**VS Code（GitHub Copilot）**（專案的 `.mcp.json` 或 `~/.copilot/mcp-config.json`）
 
-支援遠端 MCP（Streamable HTTP）與 OAuth 的 client 都可以使用，填入上面的網址即可；設定檔格式以各工具的說明為準。
+```json
+{ "mcpServers": { "jobfrog": { "type": "http", "url": "https://mcp.job-frog.com/mcp" } } }
+```
+
+**Antigravity**（`mcp_config.json`；遠端 MCP 要用 `serverUrl`，不是 `url`）
+
+```json
+{ "mcpServers": { "jobfrog": { "serverUrl": "https://mcp.job-frog.com/mcp" } } }
+```
+
+**其他工具**：支援遠端 MCP（Streamable HTTP）與 OAuth 的 client 都可以使用，填入上面的網址即可。
+
+</details>
+
+## Skill：讓 AI 更會用 JobFrog 找職缺
+
+[`skills/jobfrog-job-search`](skills/jobfrog-job-search/SKILL.md) 是一份給 AI 助理看的使用說明（Agent Skills 格式的 `SKILL.md`）：怎麼把你的需求轉成搜尋條件、怎麼列出結果、怎麼對照你的經歷判斷適不適合，以及不要把履歷送進查詢。上方的提示詞會一起安裝；要手動安裝：
+
+- **Claude Code**（在對話中輸入）：`/plugin install jobfrog-job-search --marketplace jobfrogtech/jobfrog-mcp`（較舊版本：先 `/plugin marketplace add jobfrogtech/jobfrog-mcp`，再 `/plugin install jobfrog-job-search@jobfrog`）
+- **Codex、Cursor 等支援 Agent Skills 的工具**：`npx -y skills add jobfrogtech/jobfrog-mcp --yes --global`
+- **其他 AI 助理**：請它讀[這份說明](https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md)，或把 `SKILL.md` 的內容貼進對話或專案指示。
 
 ## 使用限制
 
@@ -160,7 +140,7 @@ codex mcp add jobfrog --url https://mcp.job-frog.com/mcp
 
 [JobFrog](https://www.job-frog.com/?utm_source=github&utm_medium=mcp_readme) tracks job openings at foreign tech companies hiring in Taiwan every day, with a short summary, experience level and job category for each listing.
 
-This MCP server lets you search those jobs from Claude, ChatGPT, Meta Muse, Codex and other AI assistants. Ask in plain language, compare roles, look up companies, or check how a job fits your background — your resume stays in your own AI assistant and is never uploaded to JobFrog.
+This MCP server lets you search those jobs from Claude, ChatGPT, Meta Muse, Antigravity, Codex and other AI assistants. Ask in plain language, compare roles, look up companies, or check how a job fits your background — your resume stays in your own AI assistant and is never uploaded to JobFrog.
 
 - **Server URL**: `https://mcp.job-frog.com/mcp`
 - **Transport**: remote MCP (Streamable HTTP) with OAuth sign-in
@@ -185,41 +165,29 @@ This MCP server lets you search those jobs from Claude, ChatGPT, Meta Muse, Code
 
 Every tool can answer in Traditional Chinese or English.
 
-### Skill
-
-[`skills/jobfrog-job-search`](skills/jobfrog-job-search/SKILL.md) is an Agent Skills `SKILL.md` that teaches your assistant how to turn your request into JobFrog searches, present results, check fit against your background, and keep your resume out of queries. Use it together with the MCP server.
-
-- **Claude Code** (type in a session): `/plugin install jobfrog-job-search --marketplace jobfrogtech/jobfrog-mcp` (older versions: `/plugin marketplace add jobfrogtech/jobfrog-mcp`, then `/plugin install jobfrog-job-search@jobfrog`)
-- **Codex, Cursor and other tools that support Agent Skills**: `npx skills add jobfrogtech/jobfrog-mcp`
-- **Meta Muse and other assistants**: ask it to read the [raw SKILL.md](https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md) (see the Meta Muse prompt below), or paste its contents into the chat or project instructions.
-
 ### Install
 
-Your assistant opens a browser window the first time so you can sign in to JobFrog and approve access.
-
-**Meta Muse**: paste this into Muse:
+**Fastest: paste this into your AI assistant.** Agents that can change their own setup (Claude Code, Codex, Cursor, Antigravity, VS Code with GitHub Copilot, Meta Muse) will configure themselves. The first time, sign in to JobFrog in the browser window that opens.
 
 ```text
-Add the JobFrog connector: remote MCP server https://mcp.job-frog.com/mcp with OAuth sign-in.
-Then read these JobFrog instructions and follow them whenever you search jobs for me: https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md
+Add JobFrog (job search for foreign tech companies hiring in Taiwan) to yourself:
+1. Add a remote MCP server named jobfrog at https://mcp.job-frog.com/mcp (Streamable HTTP, OAuth sign-in; the first call opens a browser so I can sign in to JobFrog).
+2. Install the JobFrog skill: if you support Agent Skills, run npx -y skills add jobfrogtech/jobfrog-mcp --yes --global; otherwise read these instructions and follow them whenever you search jobs for me: https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md
+3. If you can't add MCP servers yourself, tell me step by step how to add it in your settings.
 When you're done, find backend engineer jobs in Taipei for 3–5 years of experience.
 ```
 
-**Claude Code**
+**Claude (web / desktop) and ChatGPT: add it in settings yourself.**
 
-```bash
-claude mcp add --transport http jobfrog https://mcp.job-frog.com/mcp
-```
+- **Claude**: Customize → Connectors → + Add → Add custom connector, URL `https://mcp.job-frog.com/mcp`. Free plans can add one custom connector; on Team/Enterprise an admin adds it in organization settings.
+- **ChatGPT**: Plugins → + → Add custom MCP server, URL `https://mcp.job-frog.com/mcp`, OAuth authentication. Available on Business/Enterprise/Edu; Pro can connect read-only tools (all JobFrog tools are read-only). Other plans follow OpenAI's current documentation.
 
-**Claude (web / desktop)**: Customize → Connectors → + Add → Add custom connector, URL `https://mcp.job-frog.com/mcp`. Free plans can add one custom connector; on Team/Enterprise an admin adds it in organization settings.
+<details>
+<summary>Manual setup: Claude Code, Codex, Cursor, VS Code, Antigravity</summary>
 
-**ChatGPT**: Plugins → + → Add custom MCP server, URL `https://mcp.job-frog.com/mcp`, OAuth authentication. Available on Business/Enterprise/Edu; Pro can connect read-only tools (all JobFrog tools are read-only). Other plans follow OpenAI's current documentation.
+**Claude Code**: `claude mcp add --transport http jobfrog https://mcp.job-frog.com/mcp`
 
-**Codex**
-
-```bash
-codex mcp add jobfrog --url https://mcp.job-frog.com/mcp
-```
+**Codex**: `codex mcp add jobfrog --url https://mcp.job-frog.com/mcp` (sign in again later with `codex mcp login jobfrog`)
 
 **Cursor** (`~/.cursor/mcp.json`)
 
@@ -233,7 +201,23 @@ codex mcp add jobfrog --url https://mcp.job-frog.com/mcp
 { "mcpServers": { "jobfrog": { "type": "http", "url": "https://mcp.job-frog.com/mcp" } } }
 ```
 
+**Antigravity** (`mcp_config.json`; remote servers need `serverUrl`, not `url`)
+
+```json
+{ "mcpServers": { "jobfrog": { "serverUrl": "https://mcp.job-frog.com/mcp" } } }
+```
+
 **Other clients**: any MCP client that supports Streamable HTTP and OAuth works with the URL above.
+
+</details>
+
+### Skill
+
+[`skills/jobfrog-job-search`](skills/jobfrog-job-search/SKILL.md) is an Agent Skills `SKILL.md` that teaches your assistant how to turn your request into JobFrog searches, present results, check fit against your background, and keep your resume out of queries. The prompt above installs it; to install it manually:
+
+- **Claude Code** (type in a session): `/plugin install jobfrog-job-search --marketplace jobfrogtech/jobfrog-mcp` (older versions: `/plugin marketplace add jobfrogtech/jobfrog-mcp`, then `/plugin install jobfrog-job-search@jobfrog`)
+- **Codex, Cursor and other tools that support Agent Skills**: `npx -y skills add jobfrogtech/jobfrog-mcp --yes --global`
+- **Other assistants**: ask it to read the [raw SKILL.md](https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md), or paste its contents into the chat or project instructions.
 
 ### Limits
 
