@@ -14,11 +14,10 @@ Search jobs at foreign tech companies hiring in Taiwan, right inside your AI ass
 Paste this into your AI assistant (Claude Code, Codex, Cursor, Antigravity, VS Code, Meta Muse and others):
 
 ```text
-Add JobFrog (job search for foreign tech companies hiring in Taiwan) to yourself:
-1. Add a remote MCP server named jobfrog at https://mcp.job-frog.com/mcp (Streamable HTTP, OAuth sign-in; the first call opens a browser so I can sign in to JobFrog).
-2. Install the JobFrog skill: if you support Agent Skills, run npx -y skills add jobfrogtech/jobfrog-mcp --yes --global; otherwise read these instructions and follow them whenever you search jobs for me: https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md
-3. If you can't add MCP servers yourself, tell me step by step how to add it in your settings.
-When you're done, find backend engineer jobs in Taipei for 3–5 years of experience.
+Add JobFrog job search:
+1. Add the MCP server "jobfrog": https://mcp.job-frog.com/mcp
+2. Install the skill: https://github.com/jobfrogtech/jobfrog-mcp
+If you can't add it yourself, tell me how to set it up manually.
 ```
 
 The first time, sign in to JobFrog in the browser window that opens.
@@ -29,10 +28,11 @@ The first time, sign in to JobFrog in the browser window that opens.
 
 ## Skill
 
-[`SKILL.md`](skills/jobfrog-job-search/SKILL.md) teaches your assistant how to use JobFrog: how to turn a request into search filters, to state only what the tools return, and to keep your resume out of queries. The prompt above installs it; to install it manually:
+[`SKILL.md`](skills/jobfrog-job-search/SKILL.md) teaches your assistant how to use JobFrog: how to turn a request into search filters, to state only what the tools return, and to keep your resume out of queries. To install it:
 
 - Claude Code (type in a session): `/plugin install jobfrog-job-search --marketplace jobfrogtech/jobfrog-mcp`
 - Codex, Cursor and other tools that support Agent Skills: `npx skills add jobfrogtech/jobfrog-mcp`
+- Assistants that can't install skills (such as Meta Muse): read [`SKILL.md`](skills/jobfrog-job-search/SKILL.md) and follow it when searching jobs
 
 ## Tools
 

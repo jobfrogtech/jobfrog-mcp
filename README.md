@@ -14,11 +14,10 @@
 把這段貼給你的 AI 助理（Claude Code、Codex、Cursor、Antigravity、VS Code、Meta Muse 等）：
 
 ```text
-幫我把 JobFrog（台灣外商職缺搜尋）加進你自己：
-1. 新增遠端 MCP server：名稱 jobfrog，網址 https://mcp.job-frog.com/mcp，Streamable HTTP，用 OAuth 登入（第一次使用時會開瀏覽器，讓我登入 JobFrog）。
-2. 安裝 JobFrog skill：支援 Agent Skills 的話，執行 npx -y skills add jobfrogtech/jobfrog-mcp --yes --global；不支援的話，讀這份說明，之後幫我找職缺時照著做：https://raw.githubusercontent.com/jobfrogtech/jobfrog-mcp/main/skills/jobfrog-job-search/SKILL.md
-3. 如果你沒辦法自己新增 MCP server，請一步一步告訴我在你的設定畫面怎麼加。
-完成後，幫我找台北 3～5 年經驗的後端工程師外商職缺。
+幫我加入 JobFrog 職缺搜尋：
+1. 新增 MCP server「jobfrog」：https://mcp.job-frog.com/mcp
+2. 安裝 skill：https://github.com/jobfrogtech/jobfrog-mcp
+不能自己加的話，教我怎麼手動設定。
 ```
 
 第一次使用時，依畫面指示在瀏覽器登入 JobFrog。
@@ -29,10 +28,11 @@
 
 ## Skill
 
-[`SKILL.md`](skills/jobfrog-job-search/SKILL.md) 教 AI 怎麼用 JobFrog 找職缺：怎麼下搜尋條件、只講查到的資料、不把履歷送進查詢。上面的提示詞會一起安裝；手動安裝：
+[`SKILL.md`](skills/jobfrog-job-search/SKILL.md) 教 AI 怎麼用 JobFrog 找職缺：怎麼下搜尋條件、只講查到的資料、不把履歷送進查詢。安裝方式：
 
 - Claude Code（在對話中輸入）：`/plugin install jobfrog-job-search --marketplace jobfrogtech/jobfrog-mcp`
 - Codex、Cursor 等支援 Agent Skills 的工具：`npx skills add jobfrogtech/jobfrog-mcp`
+- 不能安裝 skill 的 AI 助理（例如 Meta Muse）：讀 [`SKILL.md`](skills/jobfrog-job-search/SKILL.md)，找職缺時照著做
 
 ## 工具
 
