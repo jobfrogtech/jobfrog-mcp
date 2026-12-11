@@ -1,0 +1,35 @@
+name: 職缺資料有誤 / Job data error
+description: 職缺已關閉、摘要寫錯、公司或年資標錯。A job is closed, or its summary, company or level is wrong.
+labels: ["job-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Issue 是公開的**，請不要貼個人資料。Issues are public — no personal data, please.
+  - type: input
+    id: job-url
+    attributes:
+      label: 職缺連結 / Job link
+      description: 工具回傳的 JobFrog 連結。The JobFrog link returned by the tool.
+      placeholder: https://www.job-frog.com/jobs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: 哪裡不對 / What's wrong
+      multiple: true
+      options:
+        - 職缺已關閉 / Job is closed
+        - 摘要或內容錯誤 / Summary or details are wrong
+        - 年資或職類標錯 / Wrong level or category
+        - 地點錯誤 / Wrong location
+        - 公司錯誤 / Wrong company
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 說明 / Details
+      description: 正確的應該是什麼？可以附公司官網的職缺頁。What should it be? A link to the employer's own posting helps.

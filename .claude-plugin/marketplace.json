@@ -1,0 +1,20 @@
+{
+  "name": "jobfrog",
+  "owner": {
+    "name": "JobFrog",
+    "email": "jobfrog.tech@gmail.com"
+  },
+  "metadata": {
+    "description": "JobFrog agent skills: search jobs at foreign tech companies hiring in Taiwan with the JobFrog MCP server.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "jobfrog-job-search",
+      "description": "Find, compare and assess jobs at foreign tech companies hiring in Taiwan with the JobFrog MCP server (search_jobs, get_job, list_companies, get_company). Requires the JobFrog connector: https://mcp.job-frog.com/mcp",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/jobfrog-job-search"]
+    }
+  ]
+}

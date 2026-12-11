@@ -1,0 +1,53 @@
+name: 連線或使用問題 / Connection or usage problem
+description: 連不上、登入失敗、工具出錯或回應不正常。Can't connect, sign-in fails, or a tool errors.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Issue 是公開的。** 請不要貼 email、履歷、姓名電話、access token 或授權網址。
+        ⚠️ **Issues are public.** Don't paste your email, resume, contact details, access tokens or authorization URLs.
+  - type: dropdown
+    id: client
+    attributes:
+      label: AI 助理 / Client
+      options:
+        - Claude Code
+        - Claude（網頁版／桌面版 web / desktop）
+        - ChatGPT
+        - Codex
+        - Cursor
+        - VS Code（GitHub Copilot）
+        - 其他 / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步 / Where it fails
+      options:
+        - 加入 server／連線 / Adding the server or connecting
+        - 登入或授權 / Sign-in or authorization
+        - 呼叫工具 / Calling a tool
+        - 結果不正確 / Wrong or unexpected results
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 發生了什麼 / What happened
+      description: 你做了什麼、預期什麼、實際看到什麼。What you did, what you expected, what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 錯誤訊息 / Error message
+      description: 有的話請貼上（記得先移除 token 與個人資料）。Paste it if any — remove tokens and personal data first.
+      render: text
+  - type: input
+    id: when
+    attributes:
+      label: 發生時間（含時區）/ When (with time zone)
+      placeholder: 2026-11-20 14:30 GMT+8
