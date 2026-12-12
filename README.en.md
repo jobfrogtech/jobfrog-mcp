@@ -2,8 +2,6 @@
 
 Search jobs at foreign tech companies hiring in Taiwan, right inside your AI assistant. · [繁體中文](README.md)
 
-> **🚧 Coming soon**: the server at `mcp.job-frog.com` is not open yet. This notice will be removed at launch.
-
 [JobFrog](https://www.job-frog.com/?utm_source=github&utm_medium=mcp_readme) tracks job openings at foreign tech companies hiring in Taiwan every day. Connect this MCP server and ask Claude, ChatGPT, Meta Muse or another AI assistant to find jobs, compare them, or check how a job fits your background. Your resume stays in your own assistant and is never uploaded to JobFrog.
 
 - Server URL: `https://mcp.job-frog.com/mcp` (remote MCP, OAuth sign-in)

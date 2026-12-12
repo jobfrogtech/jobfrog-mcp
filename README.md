@@ -2,8 +2,6 @@
 
 在 AI 助理裡搜尋台灣外商科技職缺。 · [English](README.en.md)
 
-> **🚧 服務準備中**：服務網址 `mcp.job-frog.com` 尚未開放，開放後會移除這段說明。
-
 [JobFrog 職缺青蛙](https://www.job-frog.com/?utm_source=github&utm_medium=mcp_readme) 每天整理在台灣徵才的外商科技公司職缺。連上這個 MCP server，就能在 Claude、ChatGPT、Meta Muse 等 AI 助理裡用一句話找職缺、比較職缺，或對照你的經歷判斷適不適合。履歷留在你自己的 AI 助理裡，不會上傳給 JobFrog。
 
 - 服務網址：`https://mcp.job-frog.com/mcp`（遠端 MCP，OAuth 登入）
