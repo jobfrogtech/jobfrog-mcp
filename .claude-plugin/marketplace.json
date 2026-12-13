@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "JobFrog agent skills: search jobs at foreign tech companies hiring in Taiwan with the JobFrog MCP server.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
