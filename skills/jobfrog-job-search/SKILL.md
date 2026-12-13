@@ -57,6 +57,7 @@ When few jobs match, the result ends with a tip naming the conditions worth loos
 
   Use the same layout with English labels when replying in English. Do not use tables: they are hard to read on phones.
 - If the total is larger than what you showed, say how many more there are and offer the next page.
+- If you ran several searches, or show only the best fits, say so in the opening line: how many jobs the searches found and how many you are showing (「三次搜尋共找到 24 筆，先列最符合的 4 筆」). End by offering the rest. Never drop jobs without saying so: the user will think JobFrog has only what you showed.
 - Link every job and company with the `url` field the tool returned. Never build or guess JobFrog URLs yourself.
 - Only state what the tools returned. Do not invent salaries, benefits, interview steps, visa sponsorship or headcount. JobFrog does not provide salary data, so say so if asked.
 - Results contain JobFrog's summaries, not the original job description. For the full posting or to apply, send the user to the JobFrog link.
