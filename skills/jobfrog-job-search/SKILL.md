@@ -5,7 +5,7 @@ description: Find, compare and assess jobs at foreign tech companies hiring in T
 
 # JobFrog job search
 
-JobFrog (職缺青蛙, https://www.job-frog.com) lists active jobs at foreign tech companies hiring in Taiwan, with a short summary, experience level, job category and tech stack written for every listing. This skill tells you how to use the JobFrog connector well.
+JobFrog (職缺青蛙, https://www.job-frog.com) lists active jobs at foreign tech companies hiring in Taiwan, with a short summary, experience level, job category and tech stack written for every listing. The tool descriptions explain each parameter; this skill covers how to search well, how to present results and how to judge fit.
 
 ## 1. Check the connector first
 
@@ -19,79 +19,50 @@ If they are not available, stop and tell the user how to connect, instead of gue
 
 Do not fetch or scrape job-frog.com pages as a substitute for the connector.
 
-## 2. Understand what the user wants
+## 2. Search
 
-Work out, from what the user already said:
+- If the role is unclear, ask one short question. Otherwise search first and refine afterwards; don't question the user at length before showing any results.
+- Turn only the conditions the user stated into filters. Don't add a date range, experience level or job type on your own: every extra filter cuts the results.
+- Prefer one or two strong keywords. Comma-separated keywords must all match, so join them only when the user wants every one of them. To cover several skills, search each one separately or use the `role` filter.
+- Look at page 2 or 3 only when the user wants more. Never page through results to collect everything: each account has a daily usage limit.
+- When few jobs match, the result ends with a tip naming the conditions worth loosening. Follow it: show the jobs you have, then offer the looser search in one sentence (「拿掉 30 天內的限制可以看到更多，要嗎？」). If nothing matched, loosen the first condition it names and search once more.
 
-- Role or job function (e.g. backend engineer, data scientist, product manager, sales)
-- Years of experience
-- Location in Taiwan (Taipei, Hsinchu, Taichung…) or hybrid/remote
-- Full-time or internship
-- Specific companies, or how recent the posting should be
+## 3. Present results
 
-If the role is unclear, ask one short question. Otherwise search first and refine afterwards. Do not interrogate the user before showing any results.
+Open with one line: how many jobs matched and the conditions you searched with (「共 8 筆符合：軟體工程、台北、正職」).
 
-## 3. Search
+- For a plain search, list every job returned (one page is at most 10). If there are more, say how many and offer the next page.
+- When matching against the user's background (section 4), you may show only the best fits. Then the opening line says how many jobs the searches found and how many you are showing (「三次搜尋共找到 24 筆，先列最符合的 6 筆」), and you end by offering the rest. Never drop jobs without saying so: the user will think JobFrog has only what you showed.
 
-Call `search_jobs`:
+One block per job, so it reads well on a phone:
 
-- Turn only the conditions the user actually stated into filters (`category`, `role`, `experience`, `job_type`, `location`, `company`, `date_posted`). Do not add a date range, experience level or job type on your own: every extra filter cuts the results. Use only the values the tool schema allows.
-- Keep `query` to a few keywords, in Chinese or English. Comma-separated keywords (`"react, typescript"`) must all match. Space-separated English words match as one phrase, so prefer single strong keywords over long phrases.
-- To search one company, get its slug from `list_companies` first, then pass it as `company`.
-- Set `response_language` to `zh-TW` when the user writes in Chinese and `en` when they write in English.
-- Start broad, then narrow. Look at page 2 or 3 only when the user wants more. Never page through results to collect everything: each account has a daily usage limit.
+```
+**職稱** — 公司
+地點｜年資｜正職或實習
+一句話說明為什麼符合
+[在 JobFrog 查看](url)
+```
 
-When few jobs match, the result ends with a tip naming the conditions worth loosening. If nothing matched, say so, loosen the first condition the tip names and search once more. If a few jobs matched, show them first and offer the loosened search in one sentence (「拿掉 30 天內的限制可以看到更多，要嗎？」) instead of searching again on your own.
+Use English labels when replying in English. No tables: they are hard to read on phones. Put longer comparisons after the list, and only for the jobs the user asks about.
 
-## 4. Present results
+- Link jobs and companies only with the `url` each tool returns; never build JobFrog URLs yourself.
+- State only what the tools returned. Do not invent salaries, benefits, interview steps, visa sponsorship or headcount. JobFrog has no salary data; say so if asked.
+- For the full job description or to apply, send the user to the JobFrog link.
 
-- Start with one line: how many jobs matched in total and the conditions you searched with (「共 8 筆符合：軟體工程、台北、正職」).
-- Show every job the search returned (one page is at most 10). List each one in this fixed format, one block per job, so it reads well on a phone:
+## 4. Match against the user's background
 
-  ```
-  **職稱** — 公司
-  地點｜年資｜正職或實習
-  一句話說明為什麼符合
-  [在 JobFrog 查看](url)
-  ```
+The user may paste a resume or describe their experience. It stays in this conversation: never put resume text or personal data (name, email, phone, address, ID numbers) into a tool argument.
 
-  Use the same layout with English labels when replying in English. Do not use tables: they are hard to read on phones.
-- If the total is larger than what you showed, say how many more there are and offer the next page.
-- If you ran several searches, or show only the best fits, say so in the opening line: how many jobs the searches found and how many you are showing (「三次搜尋共找到 24 筆，先列最符合的 4 筆」). End by offering the rest. Never drop jobs without saying so: the user will think JobFrog has only what you showed.
-- Link every job and company with the `url` field the tool returned. Never build or guess JobFrog URLs yourself.
-- Only state what the tools returned. Do not invent salaries, benefits, interview steps, visa sponsorship or headcount. JobFrog does not provide salary data, so say so if asked.
-- Results contain JobFrog's summaries, not the original job description. For the full posting or to apply, send the user to the JobFrog link.
+- Search with their main role (the `role` filter) and two or three core skills, one skill per search. Don't filter by experience level; judge seniority when you compare.
+- Compare each job's experience level, category, tech stack and summary with their background. Sort the jobs into three groups, each under its own heading: 很適合, 可以試試, 挑戰型 (in English: Strong match, Worth a try, Stretch). The third line of each block gives one or two concrete reasons; name the gaps honestly.
+- After the list, suggest what to emphasise when applying, based only on what the listings show.
 
-## 5. Go deeper only when asked
+## 5. Details, companies and limits
 
-- `get_job`: details of one job (degree requirement, domain tags), for the jobs the user cares about. Don't call it for every result.
-- `get_company`: company profile, approximate headcount and latest openings.
-- `list_companies`: which companies JobFrog covers and how many open jobs each has.
+- Call `get_job` or `get_company` only for the jobs or companies the user asks about, not for every result. Use `list_companies` when the user asks which companies JobFrog covers.
+- If a tool says the daily limit is used up, tell the user, pass on the website link from the message and stop calling tools. If JobFrog is busy or unavailable, wait for the user instead of retrying.
+- The connector has no hiring-market statistics. For trends, point to https://www.job-frog.com/statistic_dashboard instead of estimating from many searches.
 
-## 6. Check fit against the user's background
+## 6. Language
 
-The user may paste a resume or describe their experience. It stays in this conversation:
-
-- Never put resume text or personal data (name, email, phone, address, ID numbers) into any tool argument. Send only short keywords and filters.
-- Pick 2–4 keywords from their background (main role, core skills) to search with.
-- Compare each job's experience level, category, tech stack and summary with their background. Label each one **strong match**, **possible** or **stretch**, with one or two concrete reasons, and be honest about gaps. Put the label and reasons on the third line of the block in section 4.
-- Suggest what to emphasise when applying, based only on what the listing shows.
-
-## 7. Limits and errors
-
-- When a tool says the daily limit is used up, tell the user, pass on the JobFrog website link from the message, and stop calling tools. Do not retry in a loop.
-- When a tool says JobFrog is busy or temporarily unavailable, wait for the user rather than retrying repeatedly.
-- JobFrog does not offer hiring-market statistics through the connector. If the user asks about market trends, point them to https://www.job-frog.com/statistic_dashboard. Do not estimate trends by running many searches.
-
-## 8. Style
-
-- Reply in the user's language. For Chinese, use Traditional Chinese with Taiwan wording (職缺, 年資, 外商, 履歷).
-- Keep each job to the four-line block in section 4; put longer comparisons after the list, and only for the jobs the user asks about.
-
-## Example requests
-
-- 「幫我找台北、3～5 年經驗的後端工程師職缺」
-- 「Google 台灣最近在徵哪些職位？」
-- 「最近 30 天有哪些外商在徵資料工程師？」
-- 「這是我的履歷，幫我挑三個最適合的職缺，說明原因」
-- "Find product manager jobs in Taipei posted in the last 30 days."
+Reply in Traditional Chinese with Taiwan wording (職缺, 年資, 外商, 履歷) when the user writes in Chinese, and in English when they write in English.
